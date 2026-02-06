@@ -1,0 +1,91 @@
+﻿@model PembayaranSPPClient.Models.SiswaModel
+
+@{
+    ViewBag.Title = "Edit Data Siswa";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Edit Data Siswa</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-1"></i> Batal
+        </a>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="fas fa-user-edit me-2"></i> Perbarui Informasi Siswa</h5>
+            </div>
+            <div class="card-body p-4">
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-horizontal">
+                        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">NIS</label>
+                            @Html.EditorFor(model => model.NIS, new { htmlAttributes = new { @class = "form-control bg-light", @readonly = "readonly" } })
+                            <div class="form-text">NIS tidak dapat diubah karena merupakan Username.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Password Login</label>
+                            @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "form-control", @placeholder = "Password Siswa" } })
+                            <div class="form-text text-primary">
+                                <i class="fas fa-info-circle"></i> Ubah teks di atas jika ingin mengganti password siswa.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nama Lengkap</label>
+                            @Html.EditorFor(model => model.NamaSiswa, new { htmlAttributes = new { @class = "form-control", required = "required" } })
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Kelas</label>
+                                @{
+                                    var kelasList = new List<string> { "7A", "7B", "7C", "8A", "8B", "8C", "9A", "9B", "9C" };
+                                }
+                                <select class="form-select" id="Kelas" name="Kelas" required>
+                                    @foreach (var k in kelasList)
+                                    {
+                                        <option value="@k" @(Model.Kelas == k ? "selected" : "")>@k</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">No. Telepon</label>
+                                @Html.EditorFor(model => model.Telp, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nama Wali Murid</label>
+                            @Html.EditorFor(model => model.WaliMurid, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Alamat</label>
+                            <textarea class="form-control" id="Alamat" name="Alamat" rows="3">@Model.Alamat</textarea>
+                        </div>
+
+                        @Html.HiddenFor(model => model.UserId)
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-warning btn-lg shadow-sm">
+                                <i class="fas fa-save me-1"></i> Simpan Perubahan
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

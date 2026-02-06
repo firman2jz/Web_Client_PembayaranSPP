@@ -1,0 +1,85 @@
+﻿@model IEnumerable<PembayaranSPPClient.Models.PembayaranModel>
+@{
+    ViewBag.Title = "Riwayat Pembayaran";
+    Layout = "~/Views/Shared/_LayoutSiswa.cshtml";
+}
+
+<div class="d-flex align-items-center mb-4">
+    <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+        <i class="fas fa-history fa-lg"></i>
+    </div>
+    <div>
+        <h3 class="fw-bold mb-0 text-dark">Riwayat Pembayaran</h3>
+        <small class="text-muted">Arsip transaksi yang telah berhasil</small>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0" style="border-top: 4px solid #2ecc71;">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="py-3 ps-4">Tanggal Bayar</th>
+                        <th class="py-3">Tagihan (Bulan)</th>
+                        <th class="py-3">Jumlah Dibayar</th>
+                        <th class="py-3">Petugas</th>
+                        <th class="py-3">Status</th>
+                        <th class="py-3 text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 text-muted">
+                                    <i class="far fa-calendar-alt me-1"></i> @item.TanggalBayar.ToString("dd MMM yyyy")
+                                </td>
+
+                                <td>
+                                    <strong>@item.Bulan</strong> @item.Tahun
+                                </td>
+
+                                <td class="fw-bold text-dark">
+                                    Rp @item.JumlahBayar.ToString("N0")
+                                </td>
+
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-light rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 25px; height: 25px;">
+                                            <i class="fas fa-user-tie text-secondary" style="font-size: 0.7rem;"></i>
+                                        </div>
+                                        <span class="small">@item.Petugas</span>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill">
+                                        BERHASIL
+                                    </span>
+                                </td>
+
+                                <td class="text-center">
+                                    <a href="@Url.Action("CetakBukti", "SiswaPortal", new { id = item.PembayaranId })" target="_blank" class="btn btn-sm btn-outline-primary shadow-sm">
+                                        <i class="fas fa-print me-1"></i> Cetak Bukti
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <i class="fas fa-receipt fa-3x mb-3 opacity-25"></i>
+                                <p class="mb-0">Belum ada riwayat pembayaran.</p>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

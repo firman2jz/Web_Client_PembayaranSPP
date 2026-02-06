@@ -1,0 +1,72 @@
+﻿@model IEnumerable<PembayaranSPPClient.Models.PembayaranModel>
+@{ ViewBag.Title = "Riwayat Transaksi"; }
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Riwayat Transaksi Pembayaran</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="@Url.Action("Create")" class="btn btn-primary fw-bold shadow-sm">
+            <i class="fas fa-cash-register me-2"></i> Entri Pembayaran Baru
+        </a>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>No. Transaksi</th>
+                        <th>Tanggal Bayar</th>
+                        <th>Siswa</th>
+                        <th>Tagihan (Bulan)</th>
+                        <th>Jumlah Bayar</th>
+                        <th>Petugas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold text-secondary">#@item.PembayaranId</td>
+                                <td>@item.TanggalBayar.ToString("dd MMM yyyy")</td>
+                                <td>
+                                    <strong>@item.NamaSiswa</strong><br />
+                                    <small class="text-muted">Kelas @item.Kelas</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info text-dark">@item.Bulan @item.Tahun</span>
+                                </td>
+                                <td class="fw-bold text-success">
+                                    Rp @item.JumlahBayar.ToString("N0")
+                                </td>
+                                <td>
+                                    <i class="fas fa-user-circle me-1 text-muted"></i> @item.Petugas
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <i class="fas fa-receipt fa-3x mb-3 opacity-50"></i>
+                                <p>Belum ada riwayat transaksi pembayaran.</p>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

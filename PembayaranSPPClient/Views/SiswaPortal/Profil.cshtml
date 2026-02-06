@@ -1,0 +1,133 @@
+﻿@model PembayaranSPPClient.Models.SiswaModel
+@{
+    ViewBag.Title = "Profil Saya";
+    Layout = "~/Views/Shared/_LayoutSiswa.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+
+        <div class="card border-0 shadow-lg overflow-hidden" style="border-radius: 15px;">
+
+            <div class="card-header border-0 text-center py-4" style="background: linear-gradient(45deg, #2c3e50, #3498db); color: white;">
+                <div class="mb-3">
+                    <div class="bg-white text-primary rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 100px; height: 100px;">
+                        <i class="fas fa-user" style="font-size: 3rem;"></i>
+                    </div>
+                </div>
+                <h3 class="fw-bold mb-0">@Model.NamaSiswa</h3>
+                <span class="badge bg-white text-primary mt-2 px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.9rem;">
+                    Kelas @Model.Kelas
+                </span>
+            </div>
+
+            <div class="card-body p-4 p-md-5">
+                <h6 class="text-muted text-uppercase mb-4 fw-bold border-bottom pb-2" style="letter-spacing: 1px; font-size: 0.8rem;">
+                    <i class="fas fa-id-card me-2"></i>Informasi Akun
+                </h6>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="p-3 rounded bg-light border d-flex align-items-center h-100">
+                            <div class="icon-box bg-white text-primary rounded-circle shadow-sm me-3">
+                                <i class="fas fa-id-badge"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block text-uppercase" style="font-size: 0.7rem;">Nomor Induk Siswa</small>
+                                <span class="fw-bold fs-5 text-dark">@Model.NIS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="p-3 rounded bg-light border d-flex align-items-center h-100">
+                            <div class="icon-box bg-white text-dark rounded-circle shadow-sm me-3">
+                                <i class="fas fa-key"></i>
+                            </div>
+
+                            <div class="flex-grow-1">
+                                <small class="text-muted d-block text-uppercase" style="font-size: 0.7rem;">Password Login</small>
+                                <span class="fw-bold font-monospace bg-white border px-2 py-1 rounded">
+                                    @Model.Password
+                                </span>
+                            </div>
+
+                            <a href="@Url.Action("UbahPassword")" class="btn btn-sm btn-outline-primary rounded-circle shadow-sm ms-2" title="Ubah Password" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="text-muted text-uppercase mb-4 fw-bold border-bottom pb-2" style="letter-spacing: 1px; font-size: 0.8rem;">
+                    <i class="fas fa-address-book me-2"></i>Data Pribadi & Kontak
+                </h6>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-start p-2">
+                            <div class="icon-box bg-success bg-opacity-10 text-success rounded-circle me-3">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block">Nama Wali Murid</small>
+                                <span class="fw-bold text-dark">@(Model.WaliMurid ?? "-")</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-start p-2">
+                            <div class="icon-box bg-warning bg-opacity-10 text-warning rounded-circle me-3">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block">No. Telepon / WA</small>
+                                @if (Model.Telp.HasValue)
+                                {
+                                    <span class="fw-bold">@Model.Telp</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">-</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="d-flex align-items-start p-2">
+                            <div class="icon-box bg-danger bg-opacity-10 text-danger rounded-circle me-3">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block">Alamat Lengkap</small>
+                                <span class="fw-bold text-dark">@(Model.Alamat ?? "-")</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer bg-light text-center py-3 border-top">
+                <small class="text-muted">
+                    <i class="fas fa-info-circle me-1 text-primary"></i>
+                    Jika terdapat kesalahan data, silakan hubungi <strong>Bagian Tata Usaha</strong>.
+                </small>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .icon-box {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0; /* Mencegah icon mengecil */
+    }
+</style>

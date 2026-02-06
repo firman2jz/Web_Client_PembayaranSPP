@@ -1,0 +1,43 @@
+﻿@model PembayaranSPPClient.Models.SPPModel
+@{ ViewBag.Title = "Tambah Tarif SPP"; }
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Tambah Tarif SPP</h1>
+    <a href="@Url.Action("Index")" class="btn btn-outline-secondary"><i class="fas fa-arrow-left"></i> Kembali</a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.Error</div>
+                    }
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tahun Ajaran</label>
+                        @Html.EditorFor(model => model.Tahun, new { htmlAttributes = new { @class = "form-control", @type = "number", @placeholder = "Contoh: 2025" } })
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nominal (Rp)</label>
+                        <div class="input-group">
+                            <span class="input-group-text">Rp</span>
+                            @Html.EditorFor(model => model.Nominal, new { htmlAttributes = new { @class = "form-control", @type = "number", @placeholder = "250000" } })
+                        </div>
+                        <div class="form-text">Masukkan angka saja tanpa titik atau koma.</div>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-success btn-lg"><i class="fas fa-save me-1"></i> Simpan Tarif</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

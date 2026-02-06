@@ -1,0 +1,98 @@
+﻿@model PembayaranSPPClient.Models.SiswaModel
+
+@{
+    ViewBag.Title = "Tambah Siswa Baru";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Tambah Siswa SMP</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-1"></i> Kembali
+        </a>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-user-plus me-2"></i> Form Data Siswa</h5>
+            </div>
+            <div class="card-body p-4">
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">NIS (Nomor Induk Siswa)</label>
+                        @Html.EditorFor(model => model.NIS, new { htmlAttributes = new { @class = "form-control", @placeholder = "Contoh: 2025001", @type = "number", required = "required" } })
+                        <div class="form-text">NIS harus angka dan unik.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Password Login</label>
+                        <input type="text" name="Password" class="form-control" placeholder="Masukkan Password">
+                        <div class="form-text text-primary">
+                            <i class="fas fa-info-circle"></i> Jika dikosongkan, password otomatis sama dengan NIS.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nama Lengkap</label>
+                        @Html.EditorFor(model => model.NamaSiswa, new { htmlAttributes = new { @class = "form-control", @placeholder = "Nama Lengkap Siswa", required = "required" } })
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Kelas</label>
+                            <select class="form-select" id="Kelas" name="Kelas" required>
+                                <option value="">-- Pilih Kelas --</option>
+                                <optgroup label="Kelas 7">
+                                    <option value="7A">7A</option>
+                                    <option value="7B">7B</option>
+                                    <option value="7C">7C</option>
+                                </optgroup>
+                                <optgroup label="Kelas 8">
+                                    <option value="8A">8A</option>
+                                    <option value="8B">8B</option>
+                                    <option value="8C">8C</option>
+                                </optgroup>
+                                <optgroup label="Kelas 9">
+                                    <option value="9A">9A</option>
+                                    <option value="9B">9B</option>
+                                    <option value="9C">9C</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">No. Telepon / WA</label>
+                            @Html.EditorFor(model => model.Telp, new { htmlAttributes = new { @class = "form-control", @type = "number", @placeholder = "0812..." } })
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nama Wali Murid</label>
+                        @Html.EditorFor(model => model.WaliMurid, new { htmlAttributes = new { @class = "form-control", @placeholder = "Nama Orang Tua / Wali" } })
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Alamat Lengkap</label>
+                        <textarea class="form-control" id="Alamat" name="Alamat" rows="3" placeholder="Alamat tempat tinggal..."></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-save me-1"></i> Simpan Data Siswa
+                        </button>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

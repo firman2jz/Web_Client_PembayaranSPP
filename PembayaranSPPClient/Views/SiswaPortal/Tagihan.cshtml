@@ -1,0 +1,70 @@
+﻿@model IEnumerable<PembayaranSPPClient.Models.TagihanModel>
+@{
+    ViewBag.Title = "Tagihan Saya";
+    Layout = "~/Views/Shared/_LayoutSiswa.cshtml";
+}
+
+<div class="d-flex align-items-center mb-4">
+    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+        <i class="fas fa-file-invoice-dollar fa-lg"></i>
+    </div>
+    <div>
+        <h3 class="fw-bold mb-0 text-dark">Data Tagihan SPP</h3>
+        <small class="text-muted">Daftar kewajiban pembayaran sekolah</small>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0" style="border-top: 4px solid #3498db;">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="py-3 ps-4">Bulan / Tahun</th>
+                        <th class="py-3">Nominal</th>
+                        <th class="py-3">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <span class="fw-bold text-primary">@item.Bulan</span> @item.Tahun
+                                </td>
+                                <td class="fw-bold text-dark">
+                                    Rp @(item.Nominal.HasValue ? item.Nominal.Value.ToString("N0") : "0")
+                                </td>
+                                <td>
+                                    @if (item.Status == "Lunas")
+                                    {
+                                        <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill">
+                                            <i class="fas fa-check-circle me-1"></i> LUNAS
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill">
+                                            <i class="fas fa-clock me-1"></i> BELUM LUNAS
+                                        </span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center py-5 text-muted">
+                                <i class="fas fa-folder-open fa-3x mb-3 opacity-25"></i>
+                                <p class="mb-0">Tidak ada data tagihan saat ini.</p>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,95 @@
+﻿@model PembayaranSPPClient.Models.SiswaModel
+@{
+    ViewBag.Title = "Dashboard Siswa";
+    Layout = "~/Views/Shared/_LayoutSiswa.cshtml";
+}
+
+<div class="card border-0 shadow-sm mb-4 overflow-hidden" style="background: linear-gradient(45deg, #2c3e50, #3498db); color: white; border-radius: 15px;">
+    <div class="card-body p-4 p-lg-5">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2 class="fw-bold mb-2">Selamat Datang, @(Model?.NamaSiswa ?? Session["Username"])!</h2>
+
+                <p class="mb-4 opacity-75" style="font-size: 1.1rem;">
+                    Selamat datang di Portal Sistem Pembayaran SPP. Cek tagihan dan status pembayaranmu dengan mudah di sini.
+                </p>
+                <a href="@Url.Action("Tagihan")" class="btn btn-light text-primary fw-bold shadow-sm px-4 py-2 rounded-pill">
+                    <i class="fas fa-file-invoice-dollar me-2"></i> Cek Tagihan Saya
+                </a>
+            </div>
+            <div class="col-md-4 text-center d-none d-md-block">
+                <i class="fas fa-user-graduate" style="font-size: 8rem; opacity: 0.2;"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm hover-card">
+            <div class="card-body p-4 d-flex align-items-center">
+                <div class="bg-danger bg-opacity-10 text-danger rounded-circle p-3 me-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                    <i class="fas fa-exclamation-circle fa-lg"></i>
+                </div>
+                <div>
+                    <h6 class="text-muted text-uppercase mb-1" style="font-size: 0.75rem; letter-spacing: 1px;">Tagihan</h6>
+                    <span class="d-block fw-bold text-dark mb-1">Cek Tunggakan</span>
+                    <a href="@Url.Action("Tagihan")" class="text-danger text-decoration-none small fw-bold">Lihat Detail <i class="fas fa-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm hover-card">
+            <div class="card-body p-4 d-flex align-items-center">
+                <div class="bg-success bg-opacity-10 text-success rounded-circle p-3 me-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                    <i class="fas fa-history fa-lg"></i>
+                </div>
+                <div>
+                    <h6 class="text-muted text-uppercase mb-1" style="font-size: 0.75rem; letter-spacing: 1px;">Riwayat</h6>
+                    <span class="d-block fw-bold text-dark mb-1">History Pembayaran</span>
+                    <a href="@Url.Action("Riwayat")" class="text-success text-decoration-none small fw-bold">Lihat Detail <i class="fas fa-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm hover-card">
+            <div class="card-body p-4 d-flex align-items-center">
+                <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-3 me-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                    <i class="fas fa-user fa-lg"></i>
+                </div>
+                <div>
+                    <h6 class="text-muted text-uppercase mb-1" style="font-size: 0.75rem; letter-spacing: 1px;">Akun</h6>
+                    <span class="d-block fw-bold text-dark mb-1">Biodata Diri</span>
+                    <a href="@Url.Action("Profil")" class="text-primary text-decoration-none small fw-bold">Lihat Detail <i class="fas fa-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3">
+        <h6 class="m-0 fw-bold text-secondary"><i class="fas fa-info-circle me-2"></i>Informasi Sekolah</h6>
+    </div>
+    <div class="card-body">
+        <p class="text-muted mb-0">
+            Pastikan melakukan pembayaran SPP sebelum tanggal 10 setiap bulannya.
+            Jika ada kendala dalam pembayaran atau data yang tidak sesuai, silakan hubungi bagian Tata Usaha sekolah.
+        </p>
+    </div>
+</div>
+
+<style>
+    .hover-card {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+        }
+</style>

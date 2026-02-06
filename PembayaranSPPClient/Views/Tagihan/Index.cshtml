@@ -1,0 +1,131 @@
+﻿@model IEnumerable<PembayaranSPPClient.Models.TagihanModel>
+@{ ViewBag.Title = "Data Tagihan Siswa"; }
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Data Tagihan SPP</h1>
+    <a href="@Url.Action("Create")" class="btn btn-warning text-dark fw-bold shadow-sm">
+        <i class="fas fa-bullhorn me-1"></i> Buat Tagihan Baru
+    </a>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-4">
+        <div class="input-group">
+            <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
+            <input type="text" id="searchSiswa" class="form-control" placeholder="Cari Nama Siswa...">
+        </div>
+    </div>
+    <div class="col-md-3">
+        <select id="filterKelas" class="form-select">
+            <option value="">-- Semua Kelas --</option>
+            <option value="7">Kelas 7</option>
+            <option value="8">Kelas 8</option>
+            <option value="9">Kelas 9</option>
+        </select>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="tableSiswa" class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nama Siswa</th>
+                        <th>Kelas</th>
+                        <th>Tagihan (Bulan/Tahun)</th>
+                        <th>Nominal</th>
+                        <th>Status</th>
+                        <th class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold">@item.NamaSiswa</td>
+                                <td><span class="badge bg-light text-dark border">@item.Kelas</span></td>
+                                <td>
+                                    <span class="fw-bold">@item.Bulan</span> @item.Tahun
+                                </td>
+                                <td>Rp @(item.Nominal.HasValue ? item.Nominal.Value.ToString("N0") : "0")</td>
+                                <td>
+                                    @if (item.Status == "Lunas")
+                                    {
+                                        <span class="badge bg-success"><i class="fas fa-check me-1"></i> Lunas</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger"><i class="fas fa-times me-1"></i> Belum Lunas</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    @if (item.Status != "Lunas")
+                                    {
+                                        <a href="@Url.Action("Delete", new { id = item.TagihanId })" class="btn btn-sm btn-outline-danger" onclick="return confirm('Hapus tagihan ini?');">
+                                            <i class="fas fa-trash-alt"></i> Hapus
+                                        </a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">Belum ada data tagihan.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        // Ambil elemen input
+        var searchInput = document.getElementById('searchSiswa');
+        var filterDropdown = document.getElementById('filterKelas');
+        var tableBody = document.querySelector('#tableSiswa tbody'); // Ambil TBODY saja agar header tidak ikut kena filter
+
+        // Fungsi Filter Utama
+        function filterTable() {
+            var searchText = searchInput.value.toLowerCase();
+            var selectedKelas = filterDropdown.value;
+            var rows = tableBody.getElementsByTagName('tr'); // Ambil baris hanya di dalam tbody
+
+            for (var i = 0; i < rows.length; i++) {
+                var row = rows[i];
+
+                // Pastikan baris memiliki sel (untuk menghindari baris kosong/error)
+                if (row.cells.length > 1) {
+
+                    // [PERBAIKAN INDEX]
+                    // Di tabel ini: Nama = Index 0, Kelas = Index 1
+                    var namaSiswa = row.cells[0].textContent.toLowerCase();
+                    var kelasSiswa = row.cells[1].textContent.trim();
+
+                    // Cek Pencarian
+                    var matchesSearch = namaSiswa.indexOf(searchText) > -1;
+
+                    // Cek Filter Kelas (StartsWith agar "7A", "7B" cocok dengan pilihan "7")
+                    var matchesKelas = selectedKelas === "" || kelasSiswa.startsWith(selectedKelas);
+
+                    // Tampilkan atau Sembunyikan
+                    if (matchesSearch && matchesKelas) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            }
+        }
+
+        // Event Listeners
+        searchInput.addEventListener('keyup', filterTable);
+        filterDropdown.addEventListener('change', filterTable);
+    </script>
+}

@@ -1,0 +1,61 @@
+﻿@model PembayaranSPPClient.Models.TagihanModel
+@{ ViewBag.Title = "Buat Tagihan Baru"; }
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Buat Tagihan Baru</h1>
+    <a href="@Url.Action("Index")" class="btn btn-outline-secondary"><i class="fas fa-arrow-left"></i> Kembali</a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="alert alert-info shadow-sm">
+            <i class="fas fa-info-circle me-2"></i>
+            <strong>Info:</strong> Tahun SPP dan Nominal akan ditentukan otomatis berdasarkan Kelas Siswa.
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.Error</div>
+                    }
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Pilih Siswa</label>
+                        <select name="NIS" class="form-select" required>
+                            <option value="">-- Cari Nama Siswa --</option>
+                            @if (ViewBag.SiswaList != null)
+                            {
+                                foreach (var siswa in ViewBag.SiswaList)
+                                {
+                                    <option value="@siswa.NIS">@siswa.NIS - @siswa.NamaSiswa (Kelas @siswa.Kelas)</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Untuk Bulan</label>
+                        <select name="Bulan" class="form-select" required>
+                            <option value="">-- Pilih Bulan --</option>
+                            @foreach (var bulan in new string[] { "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember" })
+                            {
+                                <option value="@bulan">@bulan</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary fw-bold btn-lg">
+                            <i class="fas fa-magic me-2"></i> Proses Tagihan Otomatis
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

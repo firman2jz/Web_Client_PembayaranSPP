@@ -1,0 +1,128 @@
+﻿@{ ViewBag.Title = "Entri Transaksi Pembayaran"; }
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Transaksi Pembayaran</h1>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-search me-2"></i> Cari Siswa</h5>
+            </div>
+            <div class="card-body">
+                <form action="@Url.Action("Create")" method="get">
+                    <div class="mb-3">
+                        <label class="form-label">Masukkan NIS Siswa</label>
+                        <div class="input-group">
+                            <input type="number" name="nisCari" class="form-control" placeholder="Contoh: 2025001" value="@Request.QueryString["nisCari"]" required>
+                            <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                </form>
+
+                @if (ViewBag.SiswaInfo != null)
+                {
+                    <div class="alert alert-success mt-3">
+                        <strong><i class="fas fa-user-check me-2"></i> Biodata Ditemukan:</strong><br>
+                        @ViewBag.SiswaInfo
+                    </div>
+                }
+                else if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-warning mt-3">
+                        <i class="fas fa-exclamation-circle me-1"></i> @ViewBag.Error
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0 text-secondary">Tagihan Belum Lunas</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Bulan / Tahun</th>
+                                <th>Nominal</th>
+                                <th>Status</th>
+                                <th class="text-end">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (ViewBag.TagihanList != null && (ViewBag.TagihanList as List<PembayaranSPPClient.Models.TagihanModel>).Count > 0)
+                            {
+                                foreach (var item in ViewBag.TagihanList as List<PembayaranSPPClient.Models.TagihanModel>)
+                                {
+                                    <tr>
+                                        <td><strong>@item.Bulan</strong> @item.Tahun</td>
+                                        <td class="text-danger fw-bold">Rp @(item.Nominal.HasValue ? item.Nominal.Value.ToString("N0") : "0")</td>
+                                        <td><span class="badge bg-warning text-dark">Belum Lunas</span></td>
+                                        <td class="text-end">
+                                            <button type="button" class="btn btn-success btn-sm"
+                                                    onclick="konfirmasiBayar(@item.TagihanId, '@item.Bulan @item.Tahun', @item.Nominal)">
+                                                <i class="fas fa-money-bill-wave me-1"></i> Bayar Sekarang
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center py-5 text-muted">
+                                        <i class="fas fa-file-invoice-dollar fa-3x mb-3 opacity-50"></i>
+                                        <p>Silakan cari NIS siswa terlebih dahulu<br>atau siswa tidak memiliki tunggakan.</p>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts {
+    <script>
+        function konfirmasiBayar(id, bulan, nominal) {
+            Swal.fire({
+                title: 'Konfirmasi Pembayaran',
+                text: "Bayar tagihan bulan " + bulan + " sebesar Rp " + nominal.toLocaleString() + "?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#198754',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, Proses!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Membuat Form Virtual secara otomatis
+                    var form = document.createElement("form");
+                    form.method = "POST";
+                    form.action = "@Url.Action("ProsesBayar", "Pembayaran")";
+
+                    var inputId = document.createElement("input");
+                    inputId.type = "hidden"; inputId.name = "TagihanId"; inputId.value = id;
+                    form.appendChild(inputId);
+
+                    var inputNominal = document.createElement("input");
+                    inputNominal.type = "hidden"; inputNominal.name = "Nominal"; inputNominal.value = nominal;
+                    form.appendChild(inputNominal);
+
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            })
+        }
+    </script>
+}
